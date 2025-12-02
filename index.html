@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulaire Produit - Edogawa Smart Glasses</title>
+  <style>
+    :root {
+      --bg: #050810;
+      --card: #0b1022;
+      --primary: #00d4ff;
+      --secondary: #ff006e;
+      --border: #1a213b;
+      --text: #e5e9f0;
+      --muted: #7f8ca3;
+      --error: #ff4d4f;
+      --success: #00ff88;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #141b3f 0, #050810 55%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .form-wrapper {
+      width: 100%;
+      max-width: 900px;
+      background: linear-gradient(135deg, #0b1022 0%, #050810 60%);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      padding: 26px 28px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(0, 212, 255, 0.08), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(255, 0, 110, 0.05), transparent 55%);
+      pointer-events: none;
+    }
+
+    .form-header {
+      position: relative;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .title-block h1 {
+      font-size: 22px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .title-block p {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 212, 255, 0.08);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px rgba(0, 212, 255, 0.7);
+    }
+
+    form {
+      position: relative;
+      margin-top: 6px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 18px 22px;
+    }
+
+    .form-section {
+      padding: 14px 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(3, 7, 18, 0.7);
+      backdrop-filter: blur(14px);
+    }
+
+    .section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .field-group {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    label span.helper {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(3, 7, 18, 0.9);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #5c6680;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.4);
+      background: rgba(3, 7, 18, 1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+      max-height: 150px;
+    }
+
+    .inline-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .radio-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .radio-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      transition: border 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .radio-chip input {
+      display: none;
+    }
+
+    .radio-chip::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid var(--muted);
+    }
+
+    .radio-chip input:checked + span {
+      color: var(--primary);
+    }
+
+    .radio-chip input:checked ~ .chip-bg {
+      opacity: 1;
+    }
+
+    .radio-chip:hover {
+      border-color: var(--primary);
+    }
+
+    .chip-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.15), transparent);
+      border-radius: inherit;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .checkbox-row input {
+      margin-top: 2px;
+      width: 14px;
+      height: 14px;
+      accent-color: var(--primary);
+    }
+
+    .error-text {
+      font-size: 10px;
+      color: var(--error);
+      margin-top: 2px;
+      min-height: 12px;
+    }
+
+    .error input,
+    .error select,
+    .error textarea {
+      border-color: var(--error);
+    }
+
+    .error input:focus,
+    .error select:focus,
+    .error textarea:focus {
+      box-shadow: 0 0 0 1px rgba(255, 77, 79, 0.4);
+    }
+
+    .form-footer {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-msg {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-msg span {
+      font-weight: 500;
+    }
+
+    .status-msg.success {
+      color: var(--success);
+    }
+
+    .status-msg.error {
+      color: var(--error);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease, color 0.18s ease, border 0.18s ease, transform 0.08s ease;
+    }
+
+    .btn:hover {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .btn-primary {
+      border-color: rgba(0, 212, 255, 0.8);
+      background: linear-gradient(135deg, #00d4ff, #ff006e);
+      color: #020617;
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(0, 212, 255, 0.6);
+    }
+
+    @media (max-width: 780px) {
+      form {
+        grid-template-columns: 1fr;
+      }
+      .form-wrapper {
+        padding: 18px 16px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-wrapper">
+    <div class="form-header">
+      <div class="title-block">
+        <h1>Edogawa Smart Glasses – Formulaire Produit</h1>
+        <p>
+          Remplissez ce formulaire pour une démo, un devis ou une collaboration
+          technique autour de nos lunettes intelligentes Edogawa.
+        </p>
+      </div>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        FORMULAIRE PRODUIT
+      </div>
+    </div>
+
+    <form id="edogawaForm" novalidate>
+      <!-- Colonne gauche: infos client -->
+      <div class="form-section">
+        <div class="section-title">Informations client</div>
+
+        <div class="field-group" id="group-nom">
+          <label for="nom">
+            Nom complet
+            <span class="helper">Obligatoire</span>
+          </label>
+          <input type="text" id="nom" name="nom" placeholder="Ex : Capitaine Roua Dalhoumi" />
+          <div class="error-text"></div>
+        </div>
+
+        <div class="inline-fields">
+          <div class="field-group" id="group-email">
+            <label for="email">
+              Email professionnel
+              <span class="helper">Obligatoire</span>
+            </label>
+            <input type="email" id="email" name="email" placeholder="vous@organisation.tn" />
+            <div class="error-text"></div>
+          </div>
+
+          <div class="field-group" id="group-telephone">
+            <label for="telephone">
+              Téléphone
+              <span class="helper">Optionnel</span>
+            </label>
+            <input type="tel" id="telephone" name="telephone" placeholder="+216 xx xxx xxx" />
+            <div class="error-text"></div>
+          </div>
+        </div>
+
+        <div class="field-group" id="group-organisation">
+          <label for="organisation">
+            Organisation / Unité
+            <span class="helper">Armée, sécurité...</span>
+          </label>
+          <input type="text" id="organisation" name="organisation" placeholder="Ex : Forces Spéciales " />
+          <div class="error-text"></div>
+        </div>
+
+        <div class="inline-fields">
+          <div class="field-group" id="group-pays">
+            <label for="pays">
+              Pays
+              <span class="helper">Obligatoire</span>
+            </label>
+            <input type="text" id="pays" name="pays" placeholder="Ex : Tunisie" />
+            <div class="error-text"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne droite: besoin produit -->
+      <div class="form-section">
+        <div class="section-title">Votre besoin produit</div>
+
+        <div class="field-group">
+          <label>
+            Type de demande
+            <span class="helper">Choisissez au moins une option</span>
+          </label>
+          <div class="radio-row" id="group-type-demande">
+            <label class="radio-chip">
+              <input type="radio" name="typeDemande" value="demo" />
+              <span>Demande de démo</span>
+              <span class="chip-bg"></span>
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="typeDemande" value="devis" />
+              <span>Devis / Prix</span>
+              <span class="chip-bg"></span>
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="typeDemande" value="test" />
+              <span>Test terrain / POC</span>
+              <span class="chip-bg"></span>
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="typeDemande" value="partenariat" />
+              <span>Partenariat R&D</span>
+              <span class="chip-bg"></span>
+            </label>
+          </div>
+          <div class="error-text" id="error-type-demande"></div>
+        </div>
+
+        <div class="field-group">
+          <label>
+            Modules qui vous intéressent
+            <span class="helper">Multi-sélection</span>
+          </label>
+          <div class="checkbox-row">
+            <input type="checkbox" id="mod-vision" name="modules" value="vision" />
+            <label for="mod-vision">Vision multi-spectrale & fusion thermique</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="mod-ia" name="modules" value="ia" />
+            <label for="mod-ia">IA tactique (reconnaissance, prédiction menaces)</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="mod-audio" name="modules" value="audio" />
+            <label for="mod-audio">Audio 3D & biométrie (stress, fatigue)</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="mod-training" name="modules" value="training" />
+            <label for="mod-training">Mode entraînement AR / Phantom Threat</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="mod-autre" name="modules" value="autre" />
+            <label for="mod-autre">Autres modules (à préciser dans le message)</label>
+          </div>
+        </div>
+
+        <div class="field-group" id="group-quantite">
+          <label for="quantite">
+            Quantité estimée
+            <span class="helper">Pièces / unités</span>
+          </label>
+          <input type="number" id="quantite" name="quantite" min="1" placeholder="Ex : 10" />
+          <div class="error-text"></div>
+        </div>
+
+        <div class="field-group" id="group-message">
+          <label for="message">
+            Contexte & cas d’usage
+            <span class="helper">Quelques lignes sur votre besoin</span>
+          </label>
+          <textarea id="message" name="message" placeholder="Décrivez brièvement votre mission, environnement, contraintes techniques, etc."></textarea>
+          <div class="error-text"></div>
+        </div>
+
+        <div class="checkbox-row" id="group-rgpd">
+          <input type="checkbox" id="rgpd" name="rgpd" />
+          <label for="rgpd">
+            J’accepte que mes données soient utilisées pour être recontacté à propos du produit Edogawa.
+          </label>
+        </div>
+        <div class="error-text" id="error-rgpd"></div>
+      </div>
+
+      <!-- Footer -->
+      <div class="form-footer">
+        <div class="status-msg" id="statusMsg">
+          Les champs marqués comme obligatoires doivent être remplis avant l’envoi.
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="document.getElementById('edogawaForm').reset(); resetErrors();">
+            Réinitialiser
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Envoyer la demande
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('edogawaForm');
+    const statusMsg = document.getElementById('statusMsg');
+
+    function setError(groupId, message) {
+      const group = document.getElementById(groupId);
+      if (!group) return;
+      group.classList.add('error');
+      const errEl = group.querySelector('.error-text');
+      if (errEl) errEl.textContent = message || '';
+    }
+
+    function clearError(groupId) {
+      const group = document.getElementById(groupId);
+      if (!group) return;
+      group.classList.remove('error');
+      const errEl = group.querySelector('.error-text');
+      if (errEl) errEl.textContent = '';
+    }
+
+    function resetErrors() {
+      document.querySelectorAll('.error').forEach(e => e.classList.remove('error'));
+      document.querySelectorAll('.error-text').forEach(e => e.textContent = '');
+      statusMsg.textContent = 'Les champs marqués comme obligatoires doivent être remplis avant l’envoi.';
+      statusMsg.className = 'status-msg';
+    }
+
+    function validateEmailFormat(email) {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return regex.test(email);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      resetErrors();
+
+      let valid = true;
+
+      const nom = form.nom.value.trim();
+      const email = form.email.value.trim();
+      const pays = form.pays.value.trim();
+      const typeDemande = form.querySelector('input[name="typeDemande"]:checked');
+      const message = form.message.value.trim();
+      const rgpd = form.rgpd.checked;
+
+      if (!nom) {
+        setError('group-nom', 'Merci d’indiquer votre nom complet.');
+        valid = false;
+      }
+
+      if (!email) {
+        setError('group-email', 'L’email professionnel est obligatoire.');
+        valid = false;
+      } else if (!validateEmailFormat(email)) {
+        setError('group-email', 'Format d’email invalide.');
+        valid = false;
+      }
+
+      if (!pays) {
+        setError('group-pays', 'Merci d’indiquer votre pays.');
+        valid = false;
+      }
+
+
+      if (!typeDemande) {
+        document.getElementById('error-type-demande').textContent =
+          'Merci de choisir un type de demande.';
+        valid = false;
+      } else {
+        document.getElementById('error-type-demande').textContent = '';
+      }
+
+      if (!message || message.length < 10) {
+        setError('group-message', 'Merci de décrire votre contexte en quelques phrases.');
+        valid = false;
+      }
+
+      if (!rgpd) {
+        document.getElementById('error-rgpd').textContent =
+          'Vous devez accepter pour être recontacté.';
+        valid = false;
+      } else {
+        document.getElementById('error-rgpd').textContent = '';
+      }
+
+      if (!valid) {
+        statusMsg.textContent = 'Certains champs doivent être corrigés avant validation.';
+        statusMsg.className = 'status-msg error';
+        return;
+      }
+
+      statusMsg.textContent = '✅ Votre demande a été enregistrée. Nous vous contacterons rapidement.';
+      statusMsg.className = 'status-msg success';
+
+      // Ici vous pouvez ajouter l’envoi vers un backend / API (fetch / AJAX)
+      console.log('Form data:', Object.fromEntries(new FormData(form).entries()));
+    });
+  </script>
+</body>
+</html>
